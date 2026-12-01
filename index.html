@@ -11,7 +11,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Ирина Новикова — дизайн интерьеров">
 <meta property="og:title" content="Дизайнер интерьера в Пскове — Ирина Новикова">
-<meta property="og:description" content="Я создаю уникальные проекты и воплощаю их в жизнь. Дизайн-проекты квартир и домов: Москва, Санкт-Петербург, Нижний Новгород — и вся Россия дистанционно.">
+<meta property="og:description" content="Дизайн-проекты квартир и домов. В Пскове Ирина Новикова лично выезжает на обмеры и сопровождает реализацию. Работа в других городах по договорённости.">
 <meta property="og:image" content="https://novikovaira.ru/img/p01_00.jpg">
 <meta property="og:url" content="https://novikovaira.ru/">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,6 +109,12 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin-bottom:20px}
 #portfolio{background:var(--bg-soft)}
 .port-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.case-links{list-style:none;margin-bottom:26px}
+.case-link{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:100%;padding:18px 22px;border:1px solid var(--line);background:var(--white)}
+.case-link .place{color:var(--ink-soft);font-size:13px}
+.case-link .serif{font-size:24px;line-height:1.15}
+.case-link .action{color:var(--accent-warm);font-size:14px;margin-top:auto;padding-top:5px}
+.case-link:hover .action{text-decoration:underline}
 .card{position:relative;cursor:pointer;overflow:hidden;background:var(--white)}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
 .card:hover img{transform:scale(1.05)}
@@ -146,6 +152,13 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin-bottom:20px}
 .faq summary::after{content:"+";font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1;color:var(--accent-warm);flex-shrink:0}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin-top:12px;color:var(--ink-soft);max-width:64ch}
+
+/* project cost */
+.service-quote{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 28px;margin-top:28px;padding:24px;border:1px solid var(--line);background:var(--white)}
+.service-quote .copy{flex:1 1 440px;max-width:64ch}
+.service-quote h3{font-size:28px;line-height:1.2;margin-bottom:8px}
+.service-quote p+p{margin-top:10px}
+.service-quote .btn{letter-spacing:.08em}
 
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
@@ -302,14 +315,30 @@ body.lb-open{overflow:hidden}
       </div>
       <p class="lead sm">Нажмите на проект, чтобы посмотреть все фотографии.</p>
     </div>
+    <ul class="grid case-links" aria-label="Подробные описания проектов">
+      <li><a class="case-link" href="/proekty/kabinet-s-bibliotekoy/">
+        <span class="place">Реализованный интерьер · «Мебель info»</span>
+        <span class="serif">Кабинет с библиотекой</span>
+        <span class="action">Смотреть проект</span>
+      </a></li>
+      <li><a class="case-link" href="/proekty/petrovskaya-kosa/">
+        <span class="place">Санкт-Петербург</span>
+        <span class="serif">Квартира на Петровской косе</span>
+        <span class="action">Смотреть проект</span>
+      </a></li>
+      <li><a class="case-link" href="/proekty/grebeshkovskiy/">
+        <span class="place">Нижний Новгород</span>
+        <span class="serif">Спальня в ЖК «Гребешковский»</span>
+        <span class="action">Смотреть проект</span>
+      </a></li>
+    </ul>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <section id="services">
   <div class="wrap">
-    <p class="kicker">Услуги</p>
-    <h2>Как мы можем работать</h2>
+    <h2>Состав и стоимость услуг</h2>
     <div class="serv-grid">
       <div class="serv">
         <div class="n">01</div>
@@ -326,6 +355,14 @@ body.lb-open{overflow:hidden}
         <h3>Комплектация готового ремонта</h3>
         <p>Подбор мебели, света и декора в уже готовую отделку — когда нужна не переделка, а точная расстановка акцентов.</p>
       </div>
+    </div>
+    <div class="service-quote" id="cost">
+      <div class="copy">
+        <h3>Как рассчитываю цену и сроки</h3>
+        <p>Стоимость дизайн-проекта рассчитываю за квадратный метр. Для расчёта нужны тип объекта, его площадь и объём работ: от планировки и визуализаций до полного проекта с чертежами и комплектацией.</p>
+        <p>Проект квартиры обычно занимает от 1,5 до 3 месяцев, частного дома — дольше. Назову стоимость и сроки после короткого разговора о задаче. Такой расчёт бесплатный.</p>
+      </div>
+      <a class="btn dark" href="#contact">Узнать стоимость моего проекта</a>
     </div>
   </div>
 </section>
