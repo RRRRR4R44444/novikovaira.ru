@@ -109,7 +109,8 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin-bottom:20px}
 #portfolio{background:var(--bg-soft)}
 .port-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.case-links{list-style:none;margin-bottom:26px}
+.case-links{list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:26px}
+@media(min-width:1100px){.case-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .case-link{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:100%;padding:18px 22px;border:1px solid var(--line);background:var(--white)}
 .case-link .place{color:var(--ink-soft);font-size:13px}
 .case-link .serif{font-size:24px;line-height:1.15}
@@ -298,7 +299,7 @@ body.lb-open{overflow:hidden}
       <p>Я создаю уникальные проекты и воплощаю их в жизнь. Работаю на всех этапах — от планировки и визуализации до комплектации и авторского сопровождения.</p>
       <p>Работаю из Пскова; география проектов — Москва, Санкт-Петербург, Нижний Новгород и весь мир дистанционно. Большая часть проектов — в новых жилых комплексах Москвы и Петербурга, в Пскове веду объекты лично.</p>
       <div class="facts">
-        <div class="fact"><div class="num">14</div><div class="lbl">проектов в портфолио</div></div>
+        <div class="fact"><div class="num">15</div><div class="lbl">проектов в портфолио</div></div>
         <div class="fact"><div class="num">4</div><div class="lbl">города и проекты дистанционно</div></div>
         <div class="fact"><div class="num">100%</div><div class="lbl">авторский подход к каждому дому</div></div>
       </div>
@@ -313,9 +314,14 @@ body.lb-open{overflow:hidden}
         <p class="kicker">Портфолио</p>
         <h2>Проекты</h2>
       </div>
-      <p class="lead sm">Нажмите на проект, чтобы посмотреть все фотографии.</p>
+      <p class="lead sm">Откройте подробный кейс или выберите проект в фотогалерее.</p>
     </div>
     <ul class="grid case-links" aria-label="Подробные описания проектов">
+      <li><a class="case-link" href="/proekty/nau/">
+        <span class="place">Москва · Divan.ru</span>
+        <span class="serif">Квартира 66 м² в ЖК «Нау»</span>
+        <span class="action">Смотреть проект</span>
+      </a></li>
       <li><a class="case-link" href="/proekty/kabinet-s-bibliotekoy/">
         <span class="place">Реализованный интерьер · «Мебель info»</span>
         <span class="serif">Кабинет с библиотекой</span>
