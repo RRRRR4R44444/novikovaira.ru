@@ -160,8 +160,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* lightbox */
-.lb{position:fixed;inset:0;background:rgb(var(--ink-deep));z-index:100;display:none;flex-direction:column}
-.lb.open{display:flex}
+body.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:rgb(var(--ink-deep));display:none;flex-direction:column}
+.lb[open]{display:flex}
 .lb-top{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;color:#fff}
 .lb-title{font-family:'Cormorant Garamond',serif;font-size:22px}
 .lb-counter{font-size:13px;color:rgba(255,255,255,.6);letter-spacing:.1em}
@@ -414,13 +415,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </footer>
 
-<div class="lb" id="lb">
+<dialog class="lb" id="lb" aria-labelledby="lbTitle">
   <div class="lb-top">
     <div>
       <div class="lb-title" id="lbTitle"></div>
-      <div class="lb-counter" id="lbCounter"></div>
+      <div class="lb-counter" id="lbCounter" aria-live="polite"></div>
     </div>
-    <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+    <button class="lb-close" id="lbClose" aria-label="Закрыть" autofocus>×</button>
   </div>
   <div class="lb-stage">
     <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Назад">‹</button>
@@ -428,7 +429,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <button class="lb-arrow lb-next" id="lbNext" aria-label="Вперёд">›</button>
   </div>
   <div class="lb-cap" id="lbCap"></div>
-</div>
+</dialog>
 
 <script>
 const PROJECTS = [
@@ -460,17 +461,37 @@ PROJECTS.forEach((p,i)=>{
     <div class="veil"></div>
     <div class="count">${p.imgs.length} фото</div>
     <div class="info"><div class="tag">${p.tag}</div><h3>${p.title}</h3></div>`;
-  el.addEventListener('click',()=>openLb(i,0));
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i,0)}});
+  el.addEventListener('click',()=>openLb(i,el));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i,el)}});
   grid.appendChild(el);
 });
 
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),
 lbTitle=document.getElementById('lbTitle'),lbCounter=document.getElementById('lbCounter'),
 lbCap=document.getElementById('lbCap');
+const lbClose=document.getElementById('lbClose');
+const lbPrev=document.getElementById('lbPrev');
+const lbNext=document.getElementById('lbNext');
+const lbControls=[lbClose,lbPrev,lbNext];
 let cur={p:0,i:0};
-function openLb(p,i){cur={p,i};render();lb.classList.add('open');document.body.style.overflow='hidden'}
-function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+let galleryOpener=null;
+function openLb(p,opener){
+  cur={p,i:0};
+  render();
+  galleryOpener=opener;
+  lb.showModal();
+  document.body.classList.add('lb-open');
+}
+function closeLb(){
+  lb.close();
+  document.body.classList.remove('lb-open');
+  galleryOpener.focus({preventScroll:true});
+  galleryOpener=null;
+}
+lb.addEventListener('cancel',e=>{
+  e.preventDefault();
+  closeLb();
+});
 function render(){
   const pr=PROJECTS[cur.p];
   lbImg.src=pr.imgs[cur.i];
@@ -484,15 +505,24 @@ function step(d){
   cur.i=(cur.i+d+pr.imgs.length)%pr.imgs.length;
   render();
 }
-document.getElementById('lbClose').onclick=closeLb;
-document.getElementById('lbPrev').onclick=()=>step(-1);
-document.getElementById('lbNext').onclick=()=>step(1);
+lbClose.onclick=closeLb;
+lbPrev.onclick=()=>step(-1);
+lbNext.onclick=()=>step(1);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))closeLb()});
-document.addEventListener('keydown',e=>{
-  if(!lb.classList.contains('open'))return;
-  if(e.key==='Escape')closeLb();
-  if(e.key==='ArrowLeft')step(-1);
-  if(e.key==='ArrowRight')step(1);
+lb.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='Tab'){
+    e.preventDefault();
+    const current=lbControls.indexOf(document.activeElement);
+    const next=e.shiftKey
+      ? (current<=0 ? lbControls.length-1 : current-1)
+      : (current+1)%lbControls.length;
+    lbControls[next].focus();
+  }
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    step(e.key==='ArrowLeft' ? -1 : 1);
+  }
 });
 let tx=null;
 lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
