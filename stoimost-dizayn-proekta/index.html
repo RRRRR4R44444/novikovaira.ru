@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Стоимость дизайн-проекта квартиры в Пскове — Ирина Новикова</title>
-  <meta name="description" content="Дизайн-проект квартиры в Пскове — 4 500 ₽/м². Рассчитайте цену для своей площади, посмотрите состав проекта и рабочие чертежи Ирины Новиковой.">
+  <meta name="description" content="Дизайн-проект квартиры в Пскове — от 4 500 ₽/м². Рассчитайте начальную стоимость для своей площади, посмотрите состав проекта и рабочие чертежи Ирины Новиковой.">
   <link rel="canonical" href="https://novikovaira.ru/stoimost-dizayn-proekta/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -30,7 +30,7 @@
       "@type": "Offer",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
-        "price": 4500,
+        "minPrice": 4500,
         "priceCurrency": "RUB",
         "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MTK", "unitText": "м²"}
       }
@@ -71,16 +71,16 @@
     <section class="wrap case-hero" aria-labelledby="price-title">
       <div class="case-hero-copy">
         <h1 id="price-title">Стоимость дизайн-проекта квартиры в Пскове</h1>
-        <p class="lead">Разработка проекта стоит <strong><data id="rate" value="4500">4 500</data> ₽/м²</strong>. Чтобы узнать стоимость для своей квартиры, умножьте её площадь на эту ставку.</p>
+        <p class="lead">Разработка дизайн-проекта стоит <strong>от <data id="rate" value="4500">4 500</data> ₽/м²</strong>. Калькулятор показывает начальную стоимость по площади квартиры. Точную стоимость уточню после обсуждения проекта.</p>
         <p>В Пскове я лично приезжаю на обмеры. Проект квартиры обычно занимает от полутора до трёх месяцев. Точный срок определяем после обсуждения задачи.</p>
       </div>
       <div class="price-card">
-        <table aria-label="Примеры стоимости разработки дизайн-проекта">
+        <table aria-label="Примеры начальной стоимости разработки дизайн-проекта">
           <thead><tr><th scope="col">Площадь квартиры</th><th scope="col">Цена проекта</th></tr></thead>
           <tbody>
-            <tr><td>40 м²</td><td>180 000 ₽</td></tr>
-            <tr><td>60 м²</td><td>270 000 ₽</td></tr>
-            <tr><td>80 м²</td><td>360 000 ₽</td></tr>
+            <tr><td>40 м²</td><td>от 180 000 ₽</td></tr>
+            <tr><td>60 м²</td><td>от 270 000 ₽</td></tr>
+            <tr><td>80 м²</td><td>от 360 000 ₽</td></tr>
           </tbody>
         </table>
         <form class="calculator" id="calculator" hidden novalidate>
@@ -145,7 +145,7 @@
         return;
       }
       areaField.removeAttribute('aria-invalid');
-      estimate.value = 'Стоимость разработки проекта — ' + money.format(price);
+      estimate.value = 'Стоимость разработки проекта — от ' + money.format(price);
     });
     areaField.addEventListener('input', () => {
       areaField.removeAttribute('aria-invalid');
