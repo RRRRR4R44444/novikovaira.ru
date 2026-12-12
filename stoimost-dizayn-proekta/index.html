@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стоимость дизайн-проекта квартиры в Пскове — Ирина Новикова</title>
+  <meta name="description" content="Дизайн-проект квартиры в Пскове — 4 500 ₽/м². Рассчитайте цену для своей площади, посмотрите состав проекта и рабочие чертежи Ирины Новиковой.">
+  <link rel="canonical" href="https://novikovaira.ru/stoimost-dizayn-proekta/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Стоимость дизайн-проекта квартиры в Пскове — Ирина Новикова">
+  <meta property="og:description" content="Расчёт по площади, состав дизайн-проекта и примеры чертежей для ремонта квартиры.">
+  <meta property="og:url" content="https://novikovaira.ru/stoimost-dizayn-proekta/">
+  <meta property="og:image" content="https://novikovaira.ru/primer-dizayn-proekta/plan-mebeli.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://novikovaira.ru/stoimost-dizayn-proekta/#service",
+    "url": "https://novikovaira.ru/stoimost-dizayn-proekta/",
+    "name": "Разработка дизайн-проекта квартиры в Пскове",
+    "areaServed": {"@type": "City", "name": "Псков"},
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://novikovaira.ru/#designer-service",
+      "name": "Ирина Новикова — дизайн интерьеров",
+      "url": "https://novikovaira.ru/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": 4500,
+        "priceCurrency": "RUB",
+        "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MTK", "unitText": "м²"}
+      }
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="/proekty/project.css" rel="stylesheet">
+  <style>
+    .price-card { padding: clamp(1.1rem, 3vw, 2.2rem); background: var(--white); border: 1px solid var(--line); }
+    .price-card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .price-card th, .price-card td { text-align: left; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+    .price-card tr > :last-child { text-align: right; }
+    .calculator { margin-top: 1.25rem; }
+    .calculator label { display: block; font-weight: 600; }
+    .calculator-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: .55rem; margin-top: .4rem; }
+    .calculator input { width: 8rem; max-width: 100%; padding: .55rem; font: inherit; color: var(--ink); background: var(--white); border: 1px solid var(--ink-soft); }
+    .calculator button { cursor: pointer; font-family: inherit; }
+    .calculator :is(input, button):focus-visible { outline: 2px solid var(--accent-warm); outline-offset: 3px; }
+    .calculator output { display: block; }
+    .calculator output:not(:empty) { margin-top: .7rem; }
+    .documents { margin: 0; }
+    .documents dt { font-weight: 600; }
+    .documents dd { margin: .2rem 0 1rem; }
+    .documents dd:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">ИРИНА НОВИКОВА</a>
+      <a href="/#portfolio">Портфолио</a>
+    </div>
+  </header>
+  <main>
+    <section class="wrap case-hero" aria-labelledby="price-title">
+      <div class="case-hero-copy">
+        <h1 id="price-title">Стоимость дизайн-проекта квартиры в Пскове</h1>
+        <p class="lead">Разработка проекта стоит <strong><data id="rate" value="4500">4 500</data> ₽/м²</strong>. Чтобы узнать стоимость для своей квартиры, умножьте её площадь на эту ставку.</p>
+        <p>В Пскове я лично приезжаю на обмеры. Проект квартиры обычно занимает от полутора до трёх месяцев. Точный срок определяем после обсуждения задачи.</p>
+      </div>
+      <div class="price-card">
+        <table aria-label="Примеры стоимости разработки дизайн-проекта">
+          <thead><tr><th scope="col">Площадь квартиры</th><th scope="col">Цена проекта</th></tr></thead>
+          <tbody>
+            <tr><td>40 м²</td><td>180 000 ₽</td></tr>
+            <tr><td>60 м²</td><td>270 000 ₽</td></tr>
+            <tr><td>80 м²</td><td>360 000 ₽</td></tr>
+          </tbody>
+        </table>
+        <form class="calculator" id="calculator" hidden novalidate>
+          <label for="area">Площадь вашей квартиры, м²</label>
+          <div class="calculator-controls">
+            <input id="area" type="text" inputmode="decimal" placeholder="Например, 54,5" required aria-describedby="estimate">
+            <button type="submit" class="button">Рассчитать цену</button>
+          </div>
+          <output id="estimate" for="area" aria-live="polite" aria-atomic="true"></output>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap case-details" aria-labelledby="documents-title">
+      <h2 id="documents-title">Что входит в дизайн-проект</h2>
+      <dl class="documents">
+        <dt>Обмерный план и планировка</dt>
+        <dd>Фиксирую размеры помещений и проёмов. На этой основе разрабатываю планировку и расстановку мебели.</dd>
+        <dt>Визуализации</dt>
+        <dd>Показываю все помещения в 3D, чтобы до ремонта можно было увидеть сочетание отделки, мебели и света. В московском проекте на набережной Марка Шагала можно <a href="/proekty/naberezhnaya-marka-shagala/#hall-title">сравнить визуализацию и фотографию готовой прихожей</a>.</dd>
+        <dt>Чертежи для строителей</dt>
+        <dd>Готовлю планы демонтажа и монтажа, электрики и сантехники, полов и потолков, а также развёртки стен.</dd>
+        <dt>Ведомость отделки, мебели и света</dt>
+        <dd>Собираю выбранные позиции с артикулами и ценами. Если вам нужна помощь с закупками или авторское сопровождение стройки, обсудим объём и условия этих услуг.</dd>
+      </dl>
+    </section>
+
+    <section class="wrap case-details" aria-labelledby="example-title">
+      <h2 id="example-title">Как выглядят рабочие чертежи</h2>
+      <div class="case-prose">
+        <p>В проекте квартиры в московском ЖК «Символ» на плане мебели показан стол размером 1 600 × 950 мм. На схеме света той же кухни подвес расположен над его центром. По двум листам электрик может определить место вывода кабеля до монтажа потолка.</p>
+        <p><a href="/primer-dizayn-proekta/#furniture-title">План мебели с обеденным столом</a> · <a href="/primer-dizayn-proekta/#lighting-title">Схема освещения кухни</a></p>
+        <p>В ведомости пола отдельно указаны площади инженерной доски и керамогранита. Они нужны, чтобы запросить цены у поставщиков. <a href="/primer-dizayn-proekta/#flooring-title">Посмотреть ведомость напольных покрытий</a></p>
+      </div>
+    </section>
+    <section class="wrap case-contact">
+      <h2>Обсудим вашу квартиру?</h2>
+      <a class="button" href="/#contact">Связаться с Ириной</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Ирина Новикова · дизайн интерьеров</p><a href="/">На главную</a></div>
+  </footer>
+  <script>
+    const form = document.getElementById('calculator');
+    const areaField = document.getElementById('area');
+    const estimate = document.getElementById('estimate');
+    const rate = Number(document.getElementById('rate').value);
+    const money = new Intl.NumberFormat('ru-RU', {
+      style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const input = areaField.value.trim();
+      const area = Number(input.replace(',', '.'));
+      const price = rate * area;
+      if (!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(input) || price <= 0 || !Number.isFinite(price)) {
+        areaField.setAttribute('aria-invalid', 'true');
+        estimate.value = 'Введите площадь больше нуля, например 54,5.';
+        areaField.focus();
+        return;
+      }
+      areaField.removeAttribute('aria-invalid');
+      estimate.value = 'Стоимость разработки проекта — ' + money.format(price);
+    });
+    areaField.addEventListener('input', () => {
+      areaField.removeAttribute('aria-invalid');
+      estimate.value = '';
+    });
+    form.hidden = false;
+  </script>
+</body>
+</html>
