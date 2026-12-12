@@ -116,6 +116,9 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin-bottom:20px}
 .case-link .serif{font-size:24px;line-height:1.15}
 .case-link .action{color:var(--accent-warm);font-size:14px;margin-top:auto;padding-top:5px}
 .case-link:hover .action{text-decoration:underline}
+.case-link.with-cover{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--white)}
+.case-link.with-cover img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:.3}
+.case-link.with-cover .place,.case-link.with-cover .action{color:inherit}
 .card{position:relative;cursor:pointer;overflow:hidden;background:var(--white)}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
 .card:hover img{transform:scale(1.05)}
@@ -140,6 +143,7 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin-bottom:20px}
 /* pskov */
 .pskov-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start}
 .pskov-grid .lead{max-width:60ch;margin-bottom:16px;font-size:17px}
+.pskov-grid .lead a{text-decoration:underline;text-underline-offset:.18em}
 .pskov-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:8px}
 .pskov-list li{background:var(--white);border:1px solid var(--line);padding:20px 24px;display:flex;flex-direction:column;gap:4px}
 .pskov-list b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px}
@@ -319,6 +323,12 @@ body.lb-open{overflow:hidden}
       <p class="lead sm">Откройте подробный кейс или выберите проект в фотогалерее.</p>
     </div>
     <ul class="grid case-links" aria-label="Подробные описания проектов">
+      <li><a class="case-link with-cover" href="/proekty/prikhozhaya-v-vaytbokse/">
+        <img src="/img/thumbs/p07_00_380.webp" width="380" height="506" alt="" loading="lazy">
+        <span class="place">Дизайн-проект</span>
+        <span class="serif">Прихожая в вайтбоксе без перепланировки</span>
+        <span class="action">Смотреть проект</span>
+      </a></li>
       <li><a class="case-link" href="/proekty/naberezhnaya-marka-shagala/">
         <span class="place">Москва · Фотографии интерьера</span>
         <span class="serif">Квартира на набережной Марка Шагала</span>
@@ -390,6 +400,7 @@ body.lb-open{overflow:hidden}
         <h2>Дизайн интерьера в&nbsp;Пскове</h2>
         <p class="lead">Я живу и работаю в Пскове, поэтому здесь проект не заканчивается красивыми картинками: я приезжаю на обмеры сама, встречаюсь со строителями на объекте и довожу интерьер до того вида, который был на визуализации.</p>
         <p class="lead">Чаще всего ко мне приходят с квартирой в новостройке в черновой отделке или вайтбоксе и с частным домом — каркасным, из бруса или кирпичным. В обоих случаях сначала разбираемся с планировкой и инженерией, и только потом — с цветом и мебелью. Так ремонт не приходится переделывать.</p>
+        <p class="lead"><a href="/proekty/prikhozhaya-v-vaytbokse/">Как я оформила прихожую в вайтбоксе</a></p>
         <p class="lead">Комплектацию подбираю с учётом того, что реально привезти в Псков в срок и без переплаты: российские фабрики мебели и света, проверенные поставщики отделки. Если хочется чего-то редкого — найдём, но вы будете знать стоимость и сроки заранее.</p>
       </div>
       <ul class="pskov-list">
